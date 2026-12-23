@@ -1,4 +1,4 @@
-# Watermarking Medical Images Using Deep Learning and Hybrid DWT-DCT-QIM
+# Watermarking Medical Images 
 
 ## Project Overview
 
