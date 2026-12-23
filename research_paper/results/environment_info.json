@@ -1,0 +1,13 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python": "3.13.0",
+  "torch": "2.15.0+cpu",
+  "opencv": "5.1.0",
+  "pywavelets": "1.8.0",
+  "scipy": "1.18.1",
+  "skimage": "0.26.0",
+  "sklearn": "1.10.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2"
+}

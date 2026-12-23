@@ -1,0 +1,2 @@
+MSE,PSNR_dB,SSIM,NC,Total_Bits,Matching_Bits,Incorrect_Bits,Bit_Accuracy_Percent,Bit_Error_Rate_Percent
+1.007015306122449,48.10044289208036,0.9925062420097855,1.0,1024,1024,0,100.0,0.0
