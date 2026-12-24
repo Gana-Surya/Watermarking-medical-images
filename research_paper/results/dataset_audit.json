@@ -1,0 +1,46 @@
+{
+  "raw": {
+    "label": "RAW",
+    "counts": {
+      "Training": {
+        "glioma": 1321,
+        "meningioma": 1339,
+        "notumor": 1595,
+        "pituitary": 1457
+      },
+      "Testing": {
+        "glioma": 300,
+        "meningioma": 306,
+        "notumor": 405,
+        "pituitary": 300
+      }
+    },
+    "total_train": 5712,
+    "total_test": 1311,
+    "total": 7023,
+    "cross_split_duplicate_groups": 79,
+    "cross_class_duplicate_groups": 0
+  },
+  "processed": {
+    "label": "PROCESSED",
+    "counts": {
+      "Training": {
+        "glioma": 1321,
+        "meningioma": 1339,
+        "notumor": 1595,
+        "pituitary": 1457
+      },
+      "Testing": {
+        "glioma": 300,
+        "meningioma": 306,
+        "notumor": 405,
+        "pituitary": 300
+      }
+    },
+    "total_train": 5712,
+    "total_test": 1311,
+    "total": 7023,
+    "cross_split_duplicate_groups": 189,
+    "cross_class_duplicate_groups": 0
+  }
+}

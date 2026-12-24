@@ -1,0 +1,6 @@
+{
+  "dup_test_n": 216,
+  "dedup_test_n": 1095,
+  "dup_test_acc": 0.6620370370370371,
+  "dedup_test_acc": 0.8639269406392694
+}

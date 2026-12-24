@@ -1,0 +1,76 @@
+{
+  "total_dataset_images": 1311,
+  "embedding_status_counts": {
+    "OK": 785,
+    "FAILED_CAPACITY": 522,
+    "FAILED_BRAIN_MASK": 1,
+    "FAILED_ROI_NONE": 3
+  },
+  "class_embed_counts": {
+    "glioma": {
+      "total": 300,
+      "ok": 144,
+      "fail": 156
+    },
+    "meningioma": {
+      "total": 306,
+      "ok": 198,
+      "fail": 108
+    },
+    "notumor": {
+      "total": 405,
+      "ok": 143,
+      "fail": 262
+    },
+    "pituitary": {
+      "total": 300,
+      "ok": 300,
+      "fail": 0
+    }
+  },
+  "watermark_matches_saved_npy": true,
+  "pipeline_mode": "original_app_pipeline (brain_mask=None in generate_roi_mask)",
+  "nc_threshold": 0.8,
+  "ber_threshold_pct": 20.0,
+  "random_seed": 42,
+  "attack_params": {
+    "Gaussian Noise": [
+      0.001,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "Salt-and-Pepper Noise": [
+      0.01,
+      0.03,
+      0.05,
+      0.1
+    ],
+    "JPEG Compression": [
+      90,
+      70,
+      50,
+      30
+    ],
+    "Image Rotation": [
+      5,
+      10,
+      15,
+      30
+    ],
+    "Image Cropping": [
+      5,
+      10,
+      20,
+      30
+    ],
+    "Median Filtering": [
+      3,
+      5,
+      7
+    ]
+  },
+  "runtime_seconds": 2614.5670834999764,
+  "detailed_rows": 41952,
+  "summary_rows": 32
+}

@@ -1,0 +1,11 @@
+numpy
+pillow
+matplotlib
+opencv-python
+PyWavelets
+pandas
+scikit-image
+scipy
+scikit-learn
+torch
+streamlit
