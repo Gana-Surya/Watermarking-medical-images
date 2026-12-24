@@ -270,7 +270,22 @@ def build_sections(ds, cnn, leak, wm, env, ex_df, atk_df, atk_meta):
         "abstract": abstract,
         "index_terms": index_terms,
         "authors": [
-            ("Project Research Team", "Department of Computer Science & Engineering\nExplainable Medical Watermarking Project\nAcademic Research Prototype"),
+            (
+                "Datthi Sucharitha",
+                "Dept. of Computer Science (AI & ML)\nAnil Neerukonda Institute of Technology and Sciences\nVisakhapatnam, India",
+            ),
+            (
+                "Sateesh",
+                "Dept. of Computer Science (AI & ML)\nAnil Neerukonda Institute of Technology and Sciences\nVisakhapatnam, India",
+            ),
+            (
+                "Karthikeya",
+                "Dept. of Computer Science (AI & ML)\nAnil Neerukonda Institute of Technology and Sciences\nVisakhapatnam, India",
+            ),
+            (
+                "Gana Surya",
+                "Dept. of Computer Science (AI & ML)\nAnil Neerukonda Institute of Technology and Sciences\nVisakhapatnam, India",
+            ),
         ],
         "tables": {
             "dataset": (f"TABLE I. Brain Tumor MRI Dataset Distribution (Verified)", ["Class", "Training", "Testing", "Total", "Share"], tbl_dataset_rows),
@@ -616,7 +631,7 @@ figcaption {{ font-size: 7.4pt; color: #222; margin-top: 2pt; text-align: justif
 <div class="header">
   <div class="title">{html.escape(spec['title'])}</div>
   <div class="subtitle">{html.escape(spec['subtitle'])}</div>
-  <div class="authors"><strong>Project Research Team</strong> — Department of Computer Science &amp; Engineering, Explainable Medical Watermarking Project</div>
+  <div class="authors"><strong>Datthi Sucharitha, Sateesh, Karthikeya, Gana Surya</strong><br>Department of Computer Science (Artificial Intelligence and Machine Learning), Anil Neerukonda Institute of Technology and Sciences, Visakhapatnam, India</div>
 </div>
 <div class="cols">
   <p class="abstract noindent"><em><strong>Abstract—</strong></em>{html.escape(spec['abstract'])}</p>

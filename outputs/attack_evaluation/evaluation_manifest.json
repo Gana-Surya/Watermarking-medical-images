@@ -1,0 +1,87 @@
+{
+  "project": "Explainable Medical Image Watermarking for Brain MRI Images Using DCT-DWT-Based Watermarking and CNN-Based Classification",
+  "manifest_generated_utc": "2026-12-24T05:09:09.462307+00:00",
+  "dataset": "Brain Tumor MRI Dataset (Kaggle) - data/processed_mri/Testing/",
+  "total_test_images": 1311,
+  "total_attack_conditions": 32,
+  "detailed_csv_rows": 41952,
+  "summary_csv_rows": 32,
+  "by_class_csv_rows": 128,
+  "failure_analysis_csv_rows": 552,
+  "embedding_status_counts": {
+    "OK": 785,
+    "FAILED_CAPACITY": 522,
+    "FAILED_ROI_NONE": 3,
+    "FAILED_BRAIN_MASK": 1
+  },
+  "pipeline_mode": "original_app_pipeline (brain_mask=None in generate_roi_mask)",
+  "nc_threshold": 0.8,
+  "ber_threshold_pct": 20.0,
+  "random_seed": 42,
+  "original_eval_runtime_seconds": 2614.5670834999764,
+  "watermark_matches_saved_npy": true,
+  "consistency_checks_passed": true,
+  "max_abs_diff_vs_summary": {
+    "ssim": 1.1102230246251565e-16,
+    "ber_percent": 7.105427357601002e-15,
+    "nc": 1.1102230246251565e-16
+  },
+  "environment_verifier": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.7"
+  },
+  "artifacts": {
+    "outputs/attack_evaluation/attack_results_detailed.csv": {
+      "size_bytes": 8992299,
+      "sha256": "01a9468fa508bbc73f6df4d99d832b4e2c979502eb2a332bef498486b05c152d"
+    },
+    "outputs/attack_evaluation/attack_results_summary.csv": {
+      "size_bytes": 10327,
+      "sha256": "aff173a9705fbea821effa940873e1aac427fd8e1737ac5b80d13444b6ab4d07"
+    },
+    "outputs/attack_evaluation/attack_results_by_class.csv": {
+      "size_bytes": 15330,
+      "sha256": "7acd00074b2c959de2ab6b310bce42b6af88c502ad6a9206d9f53eeb63951910"
+    },
+    "outputs/attack_evaluation/attack_failure_analysis.csv": {
+      "size_bytes": 84618,
+      "sha256": "1f0d1d05ac81e1721a0ad712f358a2cab035130d6a92408f169e41d50af82314"
+    },
+    "outputs/attack_evaluation/attack_evaluation_metadata.json": {
+      "size_bytes": 1331,
+      "sha256": "7e6bd5876bee77968c2a79c57056be13d6356ed2334424f4439a87750e079d3d"
+    },
+    "outputs/watermark/binary_watermark.npy": {
+      "size_bytes": 1152,
+      "sha256": "16e6103bd9e8160b44037358149b3be7306d2276a3be141a2180a33dd77bcaf6"
+    },
+    "models/brain_mri_cnn.pth": {
+      "size_bytes": 404961,
+      "sha256": "5715c5d2daecc533202251cf7fa653eed1a9fbf42ed192edf23bb211d65ed07d"
+    },
+    "outputs/attack_evaluation/charts/ssim_by_attack.png": {
+      "size_bytes": 629676,
+      "sha256": "fd6ee9370d0f45da016ae6df4d9c4a90636bed7c2c2f10f0a3df292895566475"
+    },
+    "outputs/attack_evaluation/charts/ber_by_attack.png": {
+      "size_bytes": 555491,
+      "sha256": "178072bcc1bf1e6f2d821476480816ca08016d7ab16270acba0a6db5384fbec0"
+    },
+    "outputs/attack_evaluation/charts/nc_by_attack.png": {
+      "size_bytes": 510327,
+      "sha256": "007c6b26ae4a4843b10a625200fa100182d5f659e4554b37208a02760dec483e"
+    },
+    "outputs/attack_evaluation/charts/verification_success_rate.png": {
+      "size_bytes": 443633,
+      "sha256": "0a996a925305caf0d5dd55d072e31d5e310ebd8c211f94d0b8c0a1f47ce65294"
+    },
+    "outputs/attack_evaluation/charts/rotation_cropping_alignment_comparison.png": {
+      "size_bytes": 331641,
+      "sha256": "83828e32cd7494f22e342e7cc056f2ab589ff11ff738f4bcbbd1bd5609f44229"
+    },
+    "outputs/attack_evaluation/charts/attack_visual_examples.png": {
+      "size_bytes": 1265645,
+      "sha256": "457441646d49a0a8abeff634b343ea5fbbd9ae4803af45f6bbafd7fc02126dc6"
+    }
+  }
+}
