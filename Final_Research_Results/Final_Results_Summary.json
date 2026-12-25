@@ -1,0 +1,78 @@
+{
+  "dataset_total": 7023,
+  "train_total": 5712,
+  "test_total": 1311,
+  "cnn_trainable_params": 98148,
+  "cnn_val_accuracy": 0.8591426071741033,
+  "cnn_test_accuracy": 0.8306636155606407,
+  "cnn_macro_f1": 0.8253860332946532,
+  "cnn_weighted_f1": 0.8298889501642887,
+  "embedding_ok": 785,
+  "embedding_failed": 526,
+  "embedding_success_rate_pct": 59.88,
+  "embedding_failure_rate_pct": 40.12,
+  "attack_conditions": 32,
+  "detailed_records": 41952,
+  "baseline_metrics_n785": {
+    "psnr_mean_db": 48.1888345485768,
+    "psnr_std_db": 0.1473779094700504,
+    "ssim_mean": 0.9966562983123225,
+    "ssim_std": 0.0016063450439951397,
+    "ber_mean_pct": 0.02923467356687898,
+    "ber_std_pct": 0.24933317552246873,
+    "nc_mean": 0.9996942176668361,
+    "nc_std": 0.002623997579447981
+  },
+  "leakage_audit": {
+    "raw": {
+      "train_n": 5712,
+      "test_n": 1311,
+      "exact_dup_test_n": 103,
+      "exact_dup_cross_class_n": 0,
+      "percep_dup_test_n": 838,
+      "percep_extra_beyond_exact_n": 735,
+      "percep_cross_class_n": 24
+    },
+    "processed": {
+      "train_n": 5712,
+      "test_n": 1311,
+      "exact_dup_test_n": 216,
+      "exact_dup_cross_class_n": 0,
+      "percep_dup_test_n": 846,
+      "percep_extra_beyond_exact_n": 630,
+      "percep_cross_class_n": 32
+    },
+    "subsets": {
+      "full_test": {
+        "n": 1311,
+        "correct": 1089,
+        "accuracy": 0.8306636155606407,
+        "macro_f1": 0.8253860332946532
+      },
+      "exact_dup_overlap": {
+        "n": 216,
+        "correct": 143,
+        "accuracy": 0.6620370370370371,
+        "macro_f1": 0.43697169059011165
+      },
+      "exact_dedup": {
+        "n": 1095,
+        "correct": 946,
+        "accuracy": 0.8639269406392694,
+        "macro_f1": 0.8551032622507022
+      },
+      "perceptual_dup_overlap": {
+        "n": 846,
+        "correct": 710,
+        "accuracy": 0.8392434988179669,
+        "macro_f1": 0.8230090617800018
+      },
+      "perceptual_dedup": {
+        "n": 465,
+        "correct": 379,
+        "accuracy": 0.8150537634408602,
+        "macro_f1": 0.7875399411538424
+      }
+    }
+  }
+}

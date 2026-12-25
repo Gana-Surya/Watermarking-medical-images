@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Final Research Results Report</title>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 28px; color: #111827; font-size: 9.5pt; }
+h1 { color: #0F6CBD; border-bottom: 2px solid #0F6CBD; padding-bottom: 6px; margin-bottom: 4px; }
+h2 { color: #0B3B66; margin-top: 18px; margin-bottom: 6px; font-size: 11.5pt; }
+.meta { color: #475569; margin-bottom: 14px; font-size: 9pt; }
+table.tbl { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 7.5pt; }
+table.tbl th { background: #0F6CBD; color: #fff; padding: 4px 5px; text-align: left; }
+table.tbl td { border-bottom: 1px solid #e2e8f0; padding: 3px 5px; }
+table.tbl tr:nth-child(even) { background: #f8fafc; }
+img { max-width: 100%; height: auto; margin: 8px 0; border: 1px solid #e2e8f0; }
+.pb { page-break-before: always; }
+</style></head><body>
+<h1>Final Research Results Report</h1>
+<div class="meta"><strong>Project:</strong> Watermarking Medical Images Using Deep Learning and Hybrid DWT-DCT-QIM<br>
+<strong>Authors:</strong> Datthi Sucharitha, Sateesh, Karthikeya, Gana Surya &mdash; Anil Neerukonda Institute of Technology and Sciences, Visakhapatnam, Andhra Pradesh, India</div>
+<h2>Table 1. Dataset Distribution by Tumor Class</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Class</th>
+      <th>Training</th>
+      <th>Testing</th>
+      <th>Total</th>
+      <th>Share_Pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Glioma</td>
+      <td>1321</td>
+      <td>300</td>
+      <td>1621</td>
+      <td>23.08</td>
+    </tr>
+    <tr>
+      <td>Meningioma</td>
+      <td>1339</td>
+      <td>306</td>
+      <td>1645</td>
+      <td>23.42</td>
+    </tr>
+    <tr>
+      <td>Notumor</td>
+      <td>1595</td>
+      <td>405</td>
+      <td>2000</td>
+      <td>28.48</td>
+    </tr>
+    <tr>
+      <td>Pituitary</td>
+      <td>1457</td>
+      <td>300</td>
+      <td>1757</td>
+      <td>25.02</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td>5712</td>
+      <td>1311</td>
+      <td>7023</td>
+      <td>100.00</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 2. CNN Classification Performance &amp; Leakage Subsets</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Split</th>
+      <th>Samples</th>
+      <th>Correct</th>
+      <th>Accuracy_Pct</th>
+      <th>Macro_Precision</th>
+      <th>Macro_Recall</th>
+      <th>Macro_F1</th>
+      <th>Weighted_F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Validation (20% of Training)</td>
+      <td>1143</td>
+      <td>982</td>
+      <td>85.9143</td>
+      <td>0.8742</td>
+      <td>0.8564</td>
+      <td>0.8576</td>
+      <td>0.8610</td>
+    </tr>
+    <tr>
+      <td>Held-Out Testing (Full, Live)</td>
+      <td>1311</td>
+      <td>1089</td>
+      <td>83.0664</td>
+      <td>0.8389</td>
+      <td>0.8262</td>
+      <td>0.8254</td>
+      <td>0.8299</td>
+    </tr>
+    <tr>
+      <td>Testing — Exact-MD5 Overlap</td>
+      <td>216</td>
+      <td>143</td>
+      <td>66.2037</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.4370</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>Testing — Exact-MD5 Deduplicated</td>
+      <td>1095</td>
+      <td>946</td>
+      <td>86.3927</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.8551</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>Testing — Perceptual dHash&lt;=4 Overlap</td>
+      <td>846</td>
+      <td>710</td>
+      <td>83.9243</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.8230</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>Testing — Perceptual Deduplicated (dHash&gt;4)</td>
+      <td>465</td>
+      <td>379</td>
+      <td>81.5054</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.7875</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 3. Held-Out Testing Metrics by Class (N = 1,311)</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Class</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1_Score</th>
+      <th>Support</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Glioma</td>
+      <td>0.9539</td>
+      <td>0.6900</td>
+      <td>0.8008</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <td>Meningioma</td>
+      <td>0.6676</td>
+      <td>0.7418</td>
+      <td>0.7028</td>
+      <td>306</td>
+    </tr>
+    <tr>
+      <td>Notumor</td>
+      <td>0.8908</td>
+      <td>0.8864</td>
+      <td>0.8886</td>
+      <td>405</td>
+    </tr>
+    <tr>
+      <td>Pituitary</td>
+      <td>0.8433</td>
+      <td>0.9867</td>
+      <td>0.9094</td>
+      <td>300</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 4. Watermark Embedding Success &amp; Failure Statistics (N = 1,311)</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Class</th>
+      <th>Total</th>
+      <th>OK</th>
+      <th>Failed_Total</th>
+      <th>FAILED_CAPACITY</th>
+      <th>FAILED_ROI_NONE</th>
+      <th>FAILED_BRAIN_MASK</th>
+      <th>Success_Rate_Pct</th>
+      <th>Failure_Rate_Pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Glioma</td>
+      <td>300</td>
+      <td>144</td>
+      <td>156</td>
+      <td>156</td>
+      <td>0</td>
+      <td>0</td>
+      <td>48.00</td>
+      <td>52.00</td>
+    </tr>
+    <tr>
+      <td>Meningioma</td>
+      <td>306</td>
+      <td>198</td>
+      <td>108</td>
+      <td>105</td>
+      <td>2</td>
+      <td>1</td>
+      <td>64.71</td>
+      <td>35.29</td>
+    </tr>
+    <tr>
+      <td>Notumor</td>
+      <td>405</td>
+      <td>143</td>
+      <td>262</td>
+      <td>261</td>
+      <td>1</td>
+      <td>0</td>
+      <td>35.31</td>
+      <td>64.69</td>
+    </tr>
+    <tr>
+      <td>Pituitary</td>
+      <td>300</td>
+      <td>300</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>100.00</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>522</td>
+      <td>3</td>
+      <td>1</td>
+      <td>59.88</td>
+      <td>40.12</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 10. Class-Wise Baseline Watermark Evaluation (n = 785)</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Class</th>
+      <th>Embedded_n</th>
+      <th>Mean_PSNR_dB</th>
+      <th>Mean_SSIM</th>
+      <th>Mean_BER_Pct</th>
+      <th>Mean_NC</th>
+      <th>Verified_Count</th>
+      <th>Exact_Recovery_Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Glioma</td>
+      <td>144</td>
+      <td>48.1961</td>
+      <td>0.997100</td>
+      <td>0.0102</td>
+      <td>0.999895</td>
+      <td>144</td>
+      <td>137</td>
+    </tr>
+    <tr>
+      <td>Meningioma</td>
+      <td>198</td>
+      <td>48.1797</td>
+      <td>0.997131</td>
+      <td>0.0163</td>
+      <td>0.999831</td>
+      <td>198</td>
+      <td>187</td>
+    </tr>
+    <tr>
+      <td>Notumor</td>
+      <td>143</td>
+      <td>48.2218</td>
+      <td>0.995739</td>
+      <td>0.1250</td>
+      <td>0.998690</td>
+      <td>143</td>
+      <td>126</td>
+    </tr>
+    <tr>
+      <td>Pituitary</td>
+      <td>300</td>
+      <td>48.1757</td>
+      <td>0.996567</td>
+      <td>0.0013</td>
+      <td>0.999987</td>
+      <td>300</td>
+      <td>298</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 11. Verified Embedding Failure Root Causes (n = 526)</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Root_Cause</th>
+      <th>Count</th>
+      <th>Pct_of_Failures_526</th>
+      <th>Pct_of_TestSet_1311</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ROI_PROTECTION_CONSUMED_FOREGROUND_BLOCKS</td>
+      <td>519</td>
+      <td>98.67</td>
+      <td>39.59</td>
+    </tr>
+    <tr>
+      <td>SMALL_BRAIN_FOREGROUND_AREA (&lt;342 foreground blocks)</td>
+      <td>3</td>
+      <td>0.57</td>
+      <td>0.23</td>
+    </tr>
+    <tr>
+      <td>INVALID_OR_FLAT_GRADCAM_HEATMAP (max=0.000000, std=0.000000)</td>
+      <td>3</td>
+      <td>0.57</td>
+      <td>0.23</td>
+    </tr>
+    <tr>
+      <td>INVALID_FOREGROUND_MASK (brain_area=100.00%, img_min=0, img_max=255, img_mean=94.6)</td>
+      <td>1</td>
+      <td>0.19</td>
+      <td>0.08</td>
+    </tr>
+  </tbody>
+</table>
+<h2>Table 12. Overall Experimental Summary</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Value</th>
+      <th>Denominator_Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Raw &amp; Processed Dataset Total</td>
+      <td>7,023 (5,712 Train / 1,311 Test)</td>
+      <td>4 tumor classes</td>
+    </tr>
+    <tr>
+      <td>BrainTumorCNN Trainable Parameters</td>
+      <td>98,148</td>
+      <td>models/brain_mri_cnn.pth</td>
+    </tr>
+    <tr>
+      <td>CNN Validation Accuracy</td>
+      <td>85.91%</td>
+      <td>n = 1,143 (20% of Training)</td>
+    </tr>
+    <tr>
+      <td>CNN Held-Out Test Accuracy (Full)</td>
+      <td>83.0664%</td>
+      <td>n = 1,311 (1,089 correct)</td>
+    </tr>
+    <tr>
+      <td>CNN Macro F1 / Weighted F1</td>
+      <td>0.8254 / 0.8299</td>
+      <td>n = 1,311</td>
+    </tr>
+    <tr>
+      <td>CNN Exact-MD5 Deduplicated Accuracy</td>
+      <td>86.39%</td>
+      <td>n = 1,095 (216 exact overlap)</td>
+    </tr>
+    <tr>
+      <td>CNN Perceptually Deduplicated Accuracy (dHash&gt;4)</td>
+      <td>81.51%</td>
+      <td>n = 465 (846 near-dup)</td>
+    </tr>
+    <tr>
+      <td>Watermark Embedding Succeeded</td>
+      <td>785 (59.88%)</td>
+      <td>N = 1,311 test scans</td>
+    </tr>
+    <tr>
+      <td>Watermark Embedding Failed</td>
+      <td>526 (40.12%)</td>
+      <td>522 capacity, 3 ROI None, 1 mask</td>
+    </tr>
+    <tr>
+      <td>Baseline Mean PSNR / SSIM</td>
+      <td>48.19 dB / 0.996656</td>
+      <td>n = 785 embedded</td>
+    </tr>
+    <tr>
+      <td>Baseline Mean BER / NC</td>
+      <td>0.0292% / 0.999694</td>
+      <td>n = 785 embedded</td>
+    </tr>
+    <tr>
+      <td>Total Attack Evaluation Records</td>
+      <td>41,952</td>
+      <td>1,311 images x 32 conditions</td>
+    </tr>
+    <tr>
+      <td>Verification Rule</td>
+      <td>NC &gt;= 0.80 AND BER &lt;= 20.0%</td>
+      <td>Evaluated on n = 785 embedded</td>
+    </tr>
+  </tbody>
+</table>
+<div class="pb"></div>
+<h2>Table 9. Attack-Wise Robustness Summary (All 32 Conditions)</h2><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>attack_type</th>
+      <th>parameter_label</th>
+      <th>alignment_mode</th>
+      <th>total_dataset_images</th>
+      <th>embedding_succeeded</th>
+      <th>embedding_failed</th>
+      <th>successful_extractions</th>
+      <th>verification_passed_count</th>
+      <th>verification_failed_count</th>
+      <th>verification_success_rate_among_embedded_pct</th>
+      <th>verification_success_rate_overall_pct</th>
+      <th>mean_ssim</th>
+      <th>std_ssim</th>
+      <th>mean_psnr_db</th>
+      <th>mean_ber_percent</th>
+      <th>std_ber_percent</th>
+      <th>mean_nc</th>
+      <th>std_nc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>No Attack (Baseline)</td>
+      <td>0</td>
+      <td>none</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.996656</td>
+      <td>0.001605</td>
+      <td>48.188835</td>
+      <td>0.029235</td>
+      <td>0.249174</td>
+      <td>0.999694</td>
+      <td>0.002622</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise</td>
+      <td>var=0.001</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.712070</td>
+      <td>0.050643</td>
+      <td>30.676387</td>
+      <td>42.981066</td>
+      <td>1.350237</td>
+      <td>0.560838</td>
+      <td>0.015205</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise</td>
+      <td>var=0.005</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.449162</td>
+      <td>0.059682</td>
+      <td>23.987451</td>
+      <td>50.621641</td>
+      <td>1.311058</td>
+      <td>0.484307</td>
+      <td>0.015674</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise</td>
+      <td>var=0.01</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.346128</td>
+      <td>0.056046</td>
+      <td>21.109040</td>
+      <td>49.530130</td>
+      <td>1.372677</td>
+      <td>0.494760</td>
+      <td>0.016432</td>
+    </tr>
+    <tr>
+      <td>Gaussian Noise</td>
+      <td>var=0.02</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.257541</td>
+      <td>0.050117</td>
+      <td>18.287407</td>
+      <td>50.133982</td>
+      <td>1.468142</td>
+      <td>0.489531</td>
+      <td>0.016648</td>
+    </tr>
+    <tr>
+      <td>Salt-and-Pepper Noise</td>
+      <td>d=0.01</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.821195</td>
+      <td>0.013305</td>
+      <td>24.138340</td>
+      <td>7.435062</td>
+      <td>1.672081</td>
+      <td>0.923299</td>
+      <td>0.017267</td>
+    </tr>
+    <tr>
+      <td>Salt-and-Pepper Noise</td>
+      <td>d=0.03</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>371</td>
+      <td>414</td>
+      <td>47.261146</td>
+      <td>28.299008</td>
+      <td>0.567268</td>
+      <td>0.027843</td>
+      <td>19.340473</td>
+      <td>19.527642</td>
+      <td>2.918045</td>
+      <td>0.799245</td>
+      <td>0.030076</td>
+    </tr>
+    <tr>
+      <td>Salt-and-Pepper Noise</td>
+      <td>d=0.05</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>12</td>
+      <td>773</td>
+      <td>1.528662</td>
+      <td>0.915332</td>
+      <td>0.421868</td>
+      <td>0.034367</td>
+      <td>17.147036</td>
+      <td>27.130275</td>
+      <td>3.395738</td>
+      <td>0.721829</td>
+      <td>0.034605</td>
+    </tr>
+    <tr>
+      <td>Salt-and-Pepper Noise</td>
+      <td>d=0.10</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.232132</td>
+      <td>0.039525</td>
+      <td>14.158231</td>
+      <td>39.325239</td>
+      <td>3.553792</td>
+      <td>0.598200</td>
+      <td>0.036259</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression</td>
+      <td>QF=90</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.983334</td>
+      <td>0.004965</td>
+      <td>41.264184</td>
+      <td>0.838227</td>
+      <td>0.726447</td>
+      <td>0.991296</td>
+      <td>0.007898</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression</td>
+      <td>QF=70</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>582</td>
+      <td>203</td>
+      <td>74.140127</td>
+      <td>44.393593</td>
+      <td>0.952721</td>
+      <td>0.011770</td>
+      <td>36.765614</td>
+      <td>17.040953</td>
+      <td>3.274977</td>
+      <td>0.822535</td>
+      <td>0.033957</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression</td>
+      <td>QF=50</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.947607</td>
+      <td>0.013429</td>
+      <td>34.869530</td>
+      <td>31.037644</td>
+      <td>3.434185</td>
+      <td>0.675545</td>
+      <td>0.034378</td>
+    </tr>
+    <tr>
+      <td>JPEG Compression</td>
+      <td>QF=30</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.924681</td>
+      <td>0.016711</td>
+      <td>33.048130</td>
+      <td>42.999726</td>
+      <td>2.266069</td>
+      <td>0.542685</td>
+      <td>0.021416</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>5°</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.566451</td>
+      <td>0.096939</td>
+      <td>19.865254</td>
+      <td>49.578025</td>
+      <td>1.589767</td>
+      <td>0.464482</td>
+      <td>0.025705</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>5°</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>102</td>
+      <td>683</td>
+      <td>12.993631</td>
+      <td>7.780320</td>
+      <td>0.969631</td>
+      <td>0.011131</td>
+      <td>34.079922</td>
+      <td>25.827155</td>
+      <td>6.056057</td>
+      <td>0.730526</td>
+      <td>0.062095</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>10°</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.461396</td>
+      <td>0.101254</td>
+      <td>17.610316</td>
+      <td>49.859425</td>
+      <td>1.538814</td>
+      <td>0.461510</td>
+      <td>0.025487</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>10°</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>96</td>
+      <td>689</td>
+      <td>12.229299</td>
+      <td>7.322654</td>
+      <td>0.954193</td>
+      <td>0.020262</td>
+      <td>33.028957</td>
+      <td>26.581658</td>
+      <td>6.424884</td>
+      <td>0.723188</td>
+      <td>0.066040</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>15°</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.406254</td>
+      <td>0.101230</td>
+      <td>16.590985</td>
+      <td>49.760400</td>
+      <td>1.522061</td>
+      <td>0.459482</td>
+      <td>0.026140</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>15°</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>107</td>
+      <td>678</td>
+      <td>13.630573</td>
+      <td>8.161709</td>
+      <td>0.939276</td>
+      <td>0.029016</td>
+      <td>32.294392</td>
+      <td>26.396671</td>
+      <td>6.486690</td>
+      <td>0.725359</td>
+      <td>0.066747</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>30°</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.329735</td>
+      <td>0.098415</td>
+      <td>15.350787</td>
+      <td>49.785032</td>
+      <td>1.484898</td>
+      <td>0.448050</td>
+      <td>0.029973</td>
+    </tr>
+    <tr>
+      <td>Image Rotation</td>
+      <td>30°</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>125</td>
+      <td>660</td>
+      <td>15.923567</td>
+      <td>9.534706</td>
+      <td>0.907264</td>
+      <td>0.046161</td>
+      <td>31.166357</td>
+      <td>25.253906</td>
+      <td>6.483949</td>
+      <td>0.737615</td>
+      <td>0.066911</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>5%</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.644513</td>
+      <td>0.081682</td>
+      <td>19.377870</td>
+      <td>47.332056</td>
+      <td>3.125585</td>
+      <td>0.486650</td>
+      <td>0.035968</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>5%</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.991222</td>
+      <td>0.006945</td>
+      <td>40.028134</td>
+      <td>0.298318</td>
+      <td>0.773786</td>
+      <td>0.996898</td>
+      <td>0.008054</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>10%</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.491869</td>
+      <td>0.090309</td>
+      <td>16.785040</td>
+      <td>48.944193</td>
+      <td>1.937882</td>
+      <td>0.466377</td>
+      <td>0.027690</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>10%</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.977905</td>
+      <td>0.015974</td>
+      <td>36.315114</td>
+      <td>0.578847</td>
+      <td>1.530571</td>
+      <td>0.993896</td>
+      <td>0.016232</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>20%</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.361953</td>
+      <td>0.077108</td>
+      <td>14.594685</td>
+      <td>49.501642</td>
+      <td>1.604575</td>
+      <td>0.448892</td>
+      <td>0.032063</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>20%</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>785</td>
+      <td>0</td>
+      <td>100.000000</td>
+      <td>59.877956</td>
+      <td>0.914759</td>
+      <td>0.049467</td>
+      <td>30.820416</td>
+      <td>1.045357</td>
+      <td>2.480383</td>
+      <td>0.988758</td>
+      <td>0.027066</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>30%</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.289116</td>
+      <td>0.065279</td>
+      <td>13.745673</td>
+      <td>49.564466</td>
+      <td>1.580685</td>
+      <td>0.432780</td>
+      <td>0.042087</td>
+    </tr>
+    <tr>
+      <td>Image Cropping</td>
+      <td>30%</td>
+      <td>aligned</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>770</td>
+      <td>15</td>
+      <td>98.089172</td>
+      <td>58.733791</td>
+      <td>0.843460</td>
+      <td>0.080567</td>
+      <td>26.578867</td>
+      <td>2.736614</td>
+      <td>4.610457</td>
+      <td>0.970051</td>
+      <td>0.052225</td>
+    </tr>
+    <tr>
+      <td>Median Filtering</td>
+      <td>3x3</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.951326</td>
+      <td>0.018709</td>
+      <td>33.026526</td>
+      <td>37.823821</td>
+      <td>4.272368</td>
+      <td>0.586540</td>
+      <td>0.039701</td>
+    </tr>
+    <tr>
+      <td>Median Filtering</td>
+      <td>5x5</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.871910</td>
+      <td>0.039919</td>
+      <td>28.116960</td>
+      <td>48.663789</td>
+      <td>1.555721</td>
+      <td>0.423050</td>
+      <td>0.041578</td>
+    </tr>
+    <tr>
+      <td>Median Filtering</td>
+      <td>7x7</td>
+      <td>direct</td>
+      <td>1311</td>
+      <td>785</td>
+      <td>526</td>
+      <td>785</td>
+      <td>0</td>
+      <td>785</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.807995</td>
+      <td>0.052276</td>
+      <td>25.719554</td>
+      <td>49.121467</td>
+      <td>1.470150</td>
+      <td>0.388353</td>
+      <td>0.050044</td>
+    </tr>
+  </tbody>
+</table>
+<div class="pb"></div>
+<h2>Visualizations (300 DPI)</h2>
+<img src="charts/cnn_classwise_performance.png">
+<img src="charts/embedding_success_vs_failure.png">
+<img src="charts/embedding_failure_reasons.png">
+<div class="pb"></div>
+<img src="charts/psnr_distribution.png">
+<img src="charts/ssim_distribution.png">
+<img src="charts/ber_distribution.png">
+<img src="charts/nc_distribution.png">
+<div class="pb"></div>
+<img src="charts/attack_wise_robustness_comparison.png">
+</body></html>
