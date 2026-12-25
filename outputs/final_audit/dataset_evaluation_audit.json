@@ -1,0 +1,65 @@
+{
+  "audit_utc": "2026-12-24T14:46:03.087775+00:00",
+  "total_unique_images": 1311,
+  "total_attack_conditions": 32,
+  "expected_rows": 41952,
+  "actual_rows": 41952,
+  "duplicate_key_rows": 0,
+  "embedding_status_counts": {
+    "OK": 785,
+    "FAILED_CAPACITY": 522,
+    "FAILED_ROI_NONE": 3,
+    "FAILED_BRAIN_MASK": 1
+  },
+  "class_counts": {
+    "glioma": 300,
+    "meningioma": 306,
+    "notumor": 405,
+    "pituitary": 300
+  },
+  "meta_status_match": true,
+  "nan_counts_ok": {
+    "mse_orig_vs_attacked": 0,
+    "psnr_orig_vs_attacked_db": 0,
+    "ssim_orig_vs_attacked": 0,
+    "nc": 0,
+    "ber_percent": 0,
+    "ber_fraction": 0,
+    "bit_accuracy_percent": 0
+  },
+  "inf_counts_ok": {
+    "mse_orig_vs_attacked": 0,
+    "psnr_orig_vs_attacked_db": 0,
+    "ssim_orig_vs_attacked": 0,
+    "nc": 0,
+    "ber_percent": 0,
+    "ber_fraction": 0,
+    "bit_accuracy_percent": 0
+  },
+  "invalid_ranges_ok": {
+    "ssim_out_of_range": 0,
+    "ber_pct_out_of_range": 0,
+    "nc_out_of_range": 0,
+    "mse_negative": 0,
+    "bit_count_mismatch": 0,
+    "ber_formula_mismatch_gt_1e-9": 0,
+    "ber_pct_vs_frac_mismatch": 0
+  },
+  "summary_rows_checked": 32,
+  "summary_count_mismatches": 0,
+  "by_class_rows_checked": 128,
+  "by_class_mismatches": 0,
+  "max_abs_diff_vs_summary": {
+    "ssim": 1.1102230246251565e-16,
+    "psnr": 3.552713678800501e-15,
+    "ber_pct": 7.105427357601002e-15,
+    "nc": 1.1102230246251565e-16,
+    "verif_rate_emb": 1.4210854715202004e-14,
+    "verif_rate_all": 0.0
+  },
+  "total_bits_unique_ok": [
+    1024
+  ],
+  "extraction_failures_among_ok": 0,
+  "overall_audit_status": "PASS"
+}

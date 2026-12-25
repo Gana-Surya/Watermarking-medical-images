@@ -75,87 +75,72 @@ st.set_page_config(
 # 3. THEME-AWARE CUSTOM STYLING
 # =========================================================
 
-# Use Streamlit's active theme variables instead of hard-coded dark
-# colors. These variables follow the Light/Dark theme selected in
-# Streamlit Settings, so the same UI remains readable in both modes.
+# Let Streamlit natively control Light/Dark/System backgrounds, text,
+# alerts, radio labels, tables, sidebar, and header so switching
+# Settings -> Theme -> Dark always keeps full contrast on any OS.
+# Custom CSS uses only theme-agnostic accents, translucent tints,
+# and inherited text colors.
 
 st.markdown("""
 <style>
-/* App canvas and page spacing */
-.stApp,
-[data-testid="stAppViewContainer"],
-[data-testid="stMain"] {
-    background: var(--background-color);
-    color: var(--text-color);
+:root {
+    --app-accent: #1D8FE1;
+    --app-accent-solid: #0F6CBD;
+    --app-accent-soft: rgba(29, 143, 225, 0.16);
+    --app-tint-surface: rgba(128, 128, 128, 0.08);
+    --app-tint-border: rgba(128, 128, 128, 0.24);
 }
 
+/* Page spacing (generous top clearance below Streamlit toolbar) */
 .block-container {
-    padding-top: 1.8rem;
+    padding-top: 4.2rem;
     padding-bottom: 3rem;
     max-width: 1500px;
 }
 
-/* Sidebar: use the theme's secondary surface and force readable text */
+/* Sidebar accent headings & subtle divider */
 [data-testid="stSidebar"] {
-    background: var(--secondary-background-color);
-    border-right: 1px solid color-mix(
-        in srgb, var(--text-color) 14%, transparent
-    );
-}
-
-[data-testid="stSidebar"] > div:first-child {
-    background: var(--secondary-background-color);
-}
-
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] li,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span,
-[data-testid="stSidebar"] small {
-    color: var(--text-color);
-    opacity: 1;
+    border-right: 1px solid var(--app-tint-border);
 }
 
 [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3 {
     font-size: 0.96rem;
     font-weight: 700;
+    color: var(--app-accent);
     margin-top: 1.15rem;
 }
 
-/* Main headings */
+/* Main headings (accessible on both Light and Dark surfaces) */
 .main-title {
-    font-size: clamp(1.8rem, 3vw, 2.25rem);
+    font-size: clamp(1.8rem, 3vw, 2.3rem);
     line-height: 1.2;
     font-weight: 800;
-    color: var(--primary-color);
+    color: var(--app-accent);
     margin-bottom: 0.35rem;
+    letter-spacing: -0.02em;
 }
 
 .subtitle {
-    font-size: 0.98rem;
-    color: var(--text-color);
+    font-size: 1rem;
+    color: inherit;
     opacity: 0.78;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .section-title {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
     font-weight: 750;
-    color: var(--primary-color);
-    margin-top: 1.25rem;
+    color: var(--app-accent);
+    margin-top: 1.35rem;
     margin-bottom: 0.85rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--app-accent-soft);
 }
 
-/* Metric surfaces */
+/* Metric cards (translucent tint adapts cleanly to Light & Dark) */
 .metric-card {
-    background: var(--secondary-background-color);
-    border: 1px solid color-mix(
-        in srgb, var(--text-color) 15%, transparent
-    );
+    background: var(--app-tint-surface);
+    border: 1px solid var(--app-tint-border);
     border-radius: 12px;
     padding: 18px;
     text-align: center;
@@ -164,97 +149,73 @@ st.markdown("""
 .metric-value {
     font-size: 1.7rem;
     font-weight: 750;
-    color: var(--primary-color);
+    color: var(--app-accent);
 }
 
 .metric-label {
-    font-size: 0.82rem;
-    color: var(--text-color);
+    font-size: 0.84rem;
+    color: inherit;
     opacity: 0.8;
+    margin-top: 4px;
 }
 
-/* Buttons */
+/* Primary action & download buttons (consistent contrast in all states) */
 div.stButton > button,
 div.stDownloadButton > button {
     border-radius: 9px;
     min-height: 44px;
     font-weight: 650;
+    border: 1px solid var(--app-accent-solid);
+    background: var(--app-accent-solid);
+    color: #FFFFFF;
     transition: filter 0.15s ease, transform 0.15s ease;
 }
 
 div.stButton > button:hover,
-div.stDownloadButton > button:hover {
+div.stDownloadButton > button:hover,
+div.stButton > button:focus,
+div.stDownloadButton > button:focus,
+div.stButton > button:active,
+div.stDownloadButton > button:active,
+div.stButton > button:focus-visible,
+div.stDownloadButton > button:focus-visible {
+    background: var(--app-accent-solid);
+    border-color: var(--app-accent-solid);
+    color: #FFFFFF;
     filter: brightness(1.08);
     transform: translateY(-1px);
+    box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 
-/* Inputs and selection controls */
-[data-testid="stFileUploader"],
-[data-testid="stSelectbox"],
-[data-testid="stRadio"],
-[data-testid="stTextInput"],
-[data-testid="stNumberInput"] {
-    color: var(--text-color);
-}
-
+/* File uploader accent border (keeps native Light/Dark surface & button) */
 [data-testid="stFileUploader"] section {
-    background: var(--secondary-background-color);
-    border: 1px dashed color-mix(
-        in srgb, var(--text-color) 30%, transparent
-    );
+    border: 1.5px dashed var(--app-accent);
     border-radius: 10px;
 }
 
-[data-testid="stFileUploader"] section,
-[data-testid="stFileUploader"] section * {
-    color: var(--text-color);
-}
-
-[data-testid="stFileUploader"] button {
-    border-radius: 8px;
-}
-
-/* Keep form labels and radio/select text legible */
-.stRadio label,
-.stSelectbox label,
-.stFileUploader label,
-[data-testid="stWidgetLabel"] {
-    color: var(--text-color);
-}
-
-/* Alerts, expanders, tables and charts use theme-aware surfaces */
+/* Alerts, expanders, images, dividers */
 [data-testid="stAlert"] {
     border-radius: 10px;
 }
 
 [data-testid="stExpander"] {
-    border-color: color-mix(
-        in srgb, var(--text-color) 18%, transparent
-    );
     border-radius: 10px;
 }
 
-[data-testid="stDataFrame"],
-[data-testid="stTable"] {
-    color: var(--text-color);
-}
-
-/* Images and result sections */
 [data-testid="stImage"] img {
     border-radius: 8px;
+    border: 1px solid var(--app-tint-border);
 }
 
 hr {
-    border-color: color-mix(
-        in srgb, var(--text-color) 16%, transparent
-    );
+    border-color: var(--app-tint-border);
 }
 
 /* Footer */
 .footer-text {
     text-align: center;
-    color: var(--text-color);
-    opacity: 0.68;
+    color: inherit;
+    opacity: 0.72;
     font-size: 0.82rem;
     line-height: 1.7;
 }

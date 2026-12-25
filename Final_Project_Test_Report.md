@@ -51,12 +51,7 @@ The prior account recorded passing results in `outputs/attack_evaluation/TESTING
 - `python -m py_compile` syntax checks
 - Streamlit `AppTest` full interactive flow (`0` exceptions)
 
-> **Environment Note (Honest Reporting):** On the current transfer machine (`Python 3.13.7`), `cv2` (`opencv-python`), `pywt` (`PyWavelets`), `skimage` (`scikit-image`), and `torch` are **not currently installed** in the default Python environment, so re-running `test_attack_simulation.py` failed with `ModuleNotFoundError: No module named 'cv2'`. We intentionally did **not** claim `test_attack_simulation.py` or Streamlit `AppTest` were re-executed on this machine. To re-run live inference/UI tests locally, install the missing packages from `requirements.txt` into a virtual environment and run:
-> ```powershell
-> py -3 -m pip install -r requirements.txt
-> py -3 test_attack_simulation.py
-> py -3 -m streamlit run app.py
-> ```
+> **Environment Update (Live Execution Verified):** Missing dependencies (`opencv-python`, `PyWavelets`, `scikit-image`, `torch` CPU) were subsequently installed from `requirements.txt` into the Python `3.13.7` environment. `py -3 test_attack_simulation.py` was executed live and exited with code `0` (**ALL UNIT TESTS PASSED**), including baseline reproduction on `Te-gl_0067` (`SSIM=0.992506`, `PSNR=48.100443 dB`, `BER=0.0%`, `NC=1.0`, `|diff| < 1e-6`), all 32 attack conditions, and SHA-256 immutability verification. The Streamlit app (`app.py`) was started and is running at `http://localhost:8501`.
 
 ---
 

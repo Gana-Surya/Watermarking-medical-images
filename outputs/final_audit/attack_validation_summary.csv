@@ -1,0 +1,33 @@
+attack_type,parameter,parameter_label,alignment_mode,eligible_dataset_images,embedding_succeeded,embedding_failed_excluded_from_attack_denom,extraction_succeeded,extraction_failed,verification_passed,verification_failed,verification_success_rate_among_embedded_pct,verification_success_rate_overall_1311_pct,mean_ssim,std_ssim,mean_psnr_db,mean_ber_pct,std_ber_pct,mean_nc,std_nc,denominator_note
+No Attack (Baseline),0.0,0,none,1311,785,526,785,0,785,0,100.0,59.878,0.996656,0.001606,48.1888,0.0292,0.2493,0.999694,0.002624,attack rates use n=785 embedded; overall uses N=1311
+Gaussian Noise,0.001,var=0.001,direct,1311,785,526,785,0,0,785,0.0,0.0,0.71207,0.050675,30.6764,42.9811,1.3511,0.560838,0.015214,attack rates use n=785 embedded; overall uses N=1311
+Gaussian Noise,0.005,var=0.005,direct,1311,785,526,785,0,0,785,0.0,0.0,0.449162,0.059721,23.9875,50.6216,1.3119,0.484307,0.015684,attack rates use n=785 embedded; overall uses N=1311
+Gaussian Noise,0.01,var=0.01,direct,1311,785,526,785,0,0,785,0.0,0.0,0.346128,0.056081,21.109,49.5301,1.3736,0.49476,0.016442,attack rates use n=785 embedded; overall uses N=1311
+Gaussian Noise,0.02,var=0.02,direct,1311,785,526,785,0,0,785,0.0,0.0,0.257541,0.050149,18.2874,50.134,1.4691,0.489531,0.016658,attack rates use n=785 embedded; overall uses N=1311
+Salt-and-Pepper Noise,0.01,d=0.01,direct,1311,785,526,785,0,785,0,100.0,59.878,0.821195,0.013313,24.1383,7.4351,1.6731,0.923299,0.017278,attack rates use n=785 embedded; overall uses N=1311
+Salt-and-Pepper Noise,0.03,d=0.03,direct,1311,785,526,785,0,371,414,47.2611,28.299,0.567268,0.027861,19.3405,19.5276,2.9199,0.799245,0.030095,attack rates use n=785 embedded; overall uses N=1311
+Salt-and-Pepper Noise,0.05,d=0.05,direct,1311,785,526,785,0,12,773,1.5287,0.9153,0.421868,0.034389,17.147,27.1303,3.3979,0.721829,0.034627,attack rates use n=785 embedded; overall uses N=1311
+Salt-and-Pepper Noise,0.1,d=0.10,direct,1311,785,526,785,0,0,785,0.0,0.0,0.232132,0.03955,14.1582,39.3252,3.5561,0.5982,0.036282,attack rates use n=785 embedded; overall uses N=1311
+JPEG Compression,90.0,QF=90,direct,1311,785,526,785,0,785,0,100.0,59.878,0.983334,0.004968,41.2642,0.8382,0.7269,0.991296,0.007903,attack rates use n=785 embedded; overall uses N=1311
+JPEG Compression,70.0,QF=70,direct,1311,785,526,785,0,582,203,74.1401,44.3936,0.952721,0.011777,36.7656,17.041,3.2771,0.822535,0.033979,attack rates use n=785 embedded; overall uses N=1311
+JPEG Compression,50.0,QF=50,direct,1311,785,526,785,0,0,785,0.0,0.0,0.947607,0.013438,34.8695,31.0376,3.4364,0.675545,0.0344,attack rates use n=785 embedded; overall uses N=1311
+JPEG Compression,30.0,QF=30,direct,1311,785,526,785,0,0,785,0.0,0.0,0.924681,0.016722,33.0481,42.9997,2.2675,0.542685,0.02143,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,5.0,5°,direct,1311,785,526,785,0,0,785,0.0,0.0,0.566451,0.097,19.8653,49.578,1.5908,0.464482,0.025721,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,5.0,5°,aligned,1311,785,526,785,0,102,683,12.9936,7.7803,0.969631,0.011139,34.0799,25.8272,6.0599,0.730526,0.062135,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,10.0,10°,direct,1311,785,526,785,0,0,785,0.0,0.0,0.461396,0.101318,17.6103,49.8594,1.5398,0.46151,0.025503,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,10.0,10°,aligned,1311,785,526,785,0,96,689,12.2293,7.3227,0.954193,0.020275,33.029,26.5817,6.429,0.723188,0.066082,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,15.0,15°,direct,1311,785,526,785,0,0,785,0.0,0.0,0.406254,0.101294,16.591,49.7604,1.523,0.459482,0.026157,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,15.0,15°,aligned,1311,785,526,785,0,107,678,13.6306,8.1617,0.939276,0.029034,32.2944,26.3967,6.4908,0.725359,0.066789,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,30.0,30°,direct,1311,785,526,785,0,0,785,0.0,0.0,0.329735,0.098478,15.3508,49.785,1.4858,0.44805,0.029992,attack rates use n=785 embedded; overall uses N=1311
+Image Rotation,30.0,30°,aligned,1311,785,526,785,0,125,660,15.9236,9.5347,0.907264,0.046191,31.1664,25.2539,6.4881,0.737615,0.066953,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,5.0,5%,direct,1311,785,526,785,0,0,785,0.0,0.0,0.644513,0.081735,19.3779,47.3321,3.1276,0.48665,0.035991,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,5.0,5%,aligned,1311,785,526,785,0,785,0,100.0,59.878,0.991222,0.00695,40.0281,0.2983,0.7743,0.996898,0.008059,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,10.0,10%,direct,1311,785,526,785,0,0,785,0.0,0.0,0.491869,0.090367,16.785,48.9442,1.9391,0.466377,0.027707,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,10.0,10%,aligned,1311,785,526,785,0,785,0,100.0,59.878,0.977905,0.015984,36.3151,0.5788,1.5315,0.993896,0.016243,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,20.0,20%,direct,1311,785,526,785,0,0,785,0.0,0.0,0.361953,0.077157,14.5947,49.5016,1.6056,0.448892,0.032084,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,20.0,20%,aligned,1311,785,526,785,0,785,0,100.0,59.878,0.914759,0.049498,30.8204,1.0454,2.482,0.988758,0.027084,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,30.0,30%,direct,1311,785,526,785,0,0,785,0.0,0.0,0.289116,0.065321,13.7457,49.5645,1.5817,0.43278,0.042114,attack rates use n=785 embedded; overall uses N=1311
+Image Cropping,30.0,30%,aligned,1311,785,526,785,0,770,15,98.0892,58.7338,0.84346,0.080618,26.5789,2.7366,4.6134,0.970051,0.052258,attack rates use n=785 embedded; overall uses N=1311
+Median Filtering,3.0,3x3,direct,1311,785,526,785,0,0,785,0.0,0.0,0.951326,0.018721,33.0265,37.8238,4.2751,0.58654,0.039727,attack rates use n=785 embedded; overall uses N=1311
+Median Filtering,5.0,5x5,direct,1311,785,526,785,0,0,785,0.0,0.0,0.87191,0.039945,28.117,48.6638,1.5567,0.42305,0.041605,attack rates use n=785 embedded; overall uses N=1311
+Median Filtering,7.0,7x7,direct,1311,785,526,785,0,0,785,0.0,0.0,0.807995,0.052309,25.7196,49.1215,1.4711,0.388353,0.050076,attack rates use n=785 embedded; overall uses N=1311

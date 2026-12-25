@@ -1,0 +1,117 @@
+{
+  "recorded_utc": "2026-12-24T14:45:55.252802+00:00",
+  "files": {
+    "app.py": {
+      "size_bytes": 56678,
+      "sha256": "b37f7045b88c8d061f2bc9b8a4242d99d54fac8405e345b051c8cffa5e14a98b"
+    },
+    "attack_simulation.py": {
+      "size_bytes": 25747,
+      "sha256": "666e4c17b31583a332d3fc951f725dff07d973536a383eeebf567578b5f91b65"
+    },
+    "build_final_ieee_paper.py": {
+      "size_bytes": 62459,
+      "sha256": "c7166847b941b3c5465fa8d65edbc1a1b51f4db3929490e8e80d88c4a431de2b"
+    },
+    "collect_paper_stats.py": {
+      "size_bytes": 15654,
+      "sha256": "585df7b6776d2da4d34f6ca9abb70d77adfaf9f9fd52192501d108d4baed767d"
+    },
+    "generate_robustness_charts.py": {
+      "size_bytes": 13821,
+      "sha256": "c6aacb23fae5f2874a37b85c8e31b8a780b5af7ef3acf2117f1ef0e13b35956e"
+    },
+    "run_attack_evaluation.py": {
+      "size_bytes": 16585,
+      "sha256": "1e761cf327344da2640d2e48e8ff4538184a71a963b3ae40020de9b17be48b54"
+    },
+    "test_attack_simulation.py": {
+      "size_bytes": 5583,
+      "sha256": "e9b2cd67c008ae5f2d97e9d18b9bd2fd8090ad27fa829b643cce92b3f6d9626d"
+    },
+    "requirements.txt": {
+      "size_bytes": 113,
+      "sha256": "1089e79b7203e82cd1519a4480dde62cedc4c80c330a250ad2c19a3210031c84"
+    },
+    "models/brain_mri_cnn.pth": {
+      "size_bytes": 404961,
+      "sha256": "5715c5d2daecc533202251cf7fa653eed1a9fbf42ed192edf23bb211d65ed07d"
+    },
+    "outputs/watermark/binary_watermark.npy": {
+      "size_bytes": 1152,
+      "sha256": "16e6103bd9e8160b44037358149b3be7306d2276a3be141a2180a33dd77bcaf6"
+    },
+    "outputs/attack_evaluation/attack_results_detailed.csv": {
+      "size_bytes": 8992299,
+      "sha256": "01a9468fa508bbc73f6df4d99d832b4e2c979502eb2a332bef498486b05c152d"
+    },
+    "outputs/attack_evaluation/attack_results_summary.csv": {
+      "size_bytes": 10327,
+      "sha256": "aff173a9705fbea821effa940873e1aac427fd8e1737ac5b80d13444b6ab4d07"
+    },
+    "outputs/attack_evaluation/attack_results_by_class.csv": {
+      "size_bytes": 15330,
+      "sha256": "7acd00074b2c959de2ab6b310bce42b6af88c502ad6a9206d9f53eeb63951910"
+    },
+    "outputs/attack_evaluation/attack_failure_analysis.csv": {
+      "size_bytes": 84618,
+      "sha256": "1f0d1d05ac81e1721a0ad712f358a2cab035130d6a92408f169e41d50af82314"
+    },
+    "outputs/attack_evaluation/attack_evaluation_metadata.json": {
+      "size_bytes": 1331,
+      "sha256": "7e6bd5876bee77968c2a79c57056be13d6356ed2334424f4439a87750e079d3d"
+    },
+    "outputs/attack_evaluation/evaluation_manifest.json": {
+      "size_bytes": 3568,
+      "sha256": "f2c6ce4a41d8cbe388c0488131bf01b5a37251e0582845c96cf87078a4a877f0"
+    },
+    "IEEE_Research_Paper_Final.docx": {
+      "size_bytes": 4041240,
+      "sha256": "f2bdafba54b5fdecdf6e68ffe83e1e53190c1dc6845a680b2cf37627614f8d71"
+    },
+    "IEEE_Research_Paper_Final.pdf": {
+      "size_bytes": 5289788,
+      "sha256": "885dcf6313eb1ea15dbc089602255229f55b27d7a65b0b6f5ea161a24788c59d"
+    },
+    "src/brain_mask.py": {
+      "size_bytes": 9123,
+      "sha256": "595d2fa5ceec7fea6e77cde81612e35b381f0a542a9cf312d1cd1c6965484f71"
+    },
+    "src/classifier.py": {
+      "size_bytes": 10291,
+      "sha256": "77f87f59fbacf87bcb1c3b519a4216c29f9828e27910e29f8dbc0cf8af721ee8"
+    },
+    "src/embed_watermark.py": {
+      "size_bytes": 11423,
+      "sha256": "f606679f9b003879b47c667d4e788bf93379a8236df77b25cb931fc68b6e0334"
+    },
+    "src/evaluate_watermark.py": {
+      "size_bytes": 8506,
+      "sha256": "95b3c4ae6e25c2830ca7b54eac21080d2780ce11b08fe67023d0e9eb143c3c56"
+    },
+    "src/extract_watermark.py": {
+      "size_bytes": 8678,
+      "sha256": "04ffc0d84465c0ca0f14eefc125f878a2e979963cb622e97ee527d02d6872615"
+    },
+    "src/generate_watermark.py": {
+      "size_bytes": 3021,
+      "sha256": "bfa605d0b9cd05ef3f81ceef4e44c97c8596236d83d0e4e359a1a1e3ed9bd086"
+    },
+    "src/gradcam.py": {
+      "size_bytes": 13958,
+      "sha256": "0c1552f0ad4965f566fc4d3b4d344067314d507873864b581c2e84a8c7e645ff"
+    },
+    "src/preprocess.py": {
+      "size_bytes": 3043,
+      "sha256": "fe4bddc9f2c791b9cd1c52ad54fcdacd2de7aaae89d96e429036aae8bff0d0ef"
+    },
+    "src/roi_generation.py": {
+      "size_bytes": 12641,
+      "sha256": "fbefba30aa58930640070cad13ee0a2865dc375db8116c29287de21e5cfbf0d3"
+    },
+    "src/verify_watermark.py": {
+      "size_bytes": 5265,
+      "sha256": "87d8413cc5983dbe5ecd53ca7659b84057d7e31a68161d120b3de684ed02f32d"
+    }
+  }
+}
